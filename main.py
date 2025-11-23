@@ -2,9 +2,9 @@ import streamlit as st
 import os
 from langchain_core.prompts import PromptTemplate
 from langchain_openai import ChatOpenAI
-from dotenv import load_dotenv
 
-load_dotenv()  # Load .env file
+
+
 
 # ---------------------------
 # Setup OpenRouter API Keys
@@ -57,4 +57,5 @@ if st.button("Get Answer"):
     else:
         formatted_prompt = prompt.format(question=user_input)
         response = llm.invoke(formatted_prompt)
+
         st.success(response.content)
